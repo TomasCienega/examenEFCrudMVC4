@@ -1,0 +1,33 @@
+﻿@model examenEFCrudMVC4.ViewModel.EmpleadoVM
+
+@{
+    ViewData["Title"] = "Editar Empleado";
+}
+
+
+<div class="container">
+    <div class="m-2">
+        <div class="mb-2">
+            <h2>Editar empleado</h2>
+        </div>
+        <form asp-action="Editar" method="post">
+            <input type="hidden" asp-for="EmpleadoModelReference.IdEmpleado"/>
+            <input type="hidden" asp-for="EmpleadoModelReference.Activo"/>
+            <div class="mb-2">
+                <label>Nombre Empleado: </label>
+                <input asp-for="EmpleadoModelReference.NombreEmpleado" required />
+            </div>
+            <div class="mb-2">
+                <label>Departamento: </label>
+                <select asp-for="EmpleadoModelReference.IdDepartamento"
+                        asp-items="@(new SelectList(Model.ListaDepartamentos, "IdDepartamento", "NombreDepartamento"))" required>
+                    <option value="">--Selecciona un Departamento--</option>
+                </select>
+            </div>
+            <div class="mb-2">
+                <button type="submit" class="btn btn-outline-success">Guardar</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Rergesar</a>
+            </div>
+        </form>
+    </div>
+</div>
